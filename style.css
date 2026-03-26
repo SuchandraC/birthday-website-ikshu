@@ -1,0 +1,884 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Comic Sans MS', 'Chalkboard SE', 'Arial Rounded MT Bold', cursive, sans-serif;
+    background: linear-gradient(180deg, #F4FF61 0%, #EFFD5F 50%, #E4F944 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+    padding: 20px;
+}
+
+/* Floating stars decoration */
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.star {
+    position: absolute;
+    font-size: 2rem;
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+.star-1 {
+    top: 10%;
+    left: 15%;
+    animation-delay: 0s;
+}
+
+.star-2 {
+    top: 25%;
+    right: 20%;
+    animation-delay: 0.5s;
+}
+
+.star-3 {
+    bottom: 20%;
+    left: 10%;
+    animation-delay: 1s;
+}
+
+.star-4 {
+    top: 60%;
+    right: 15%;
+    animation-delay: 1.5s;
+}
+
+.star-5 {
+    bottom: 30%;
+    right: 30%;
+    animation-delay: 2s;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+/* Floating balloons */
+.balloon {
+    position: fixed;
+    font-size: 4rem;
+    animation: balloonFloat 8s ease-in-out infinite;
+    z-index: 1;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.2));
+}
+
+.balloon-1 {
+    top: 5%;
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.balloon-2 {
+    top: 15%;
+    right: 10%;
+    animation-delay: 2s;
+}
+
+.balloon-3 {
+    bottom: 20%;
+    left: 8%;
+    animation-delay: 4s;
+}
+
+.balloon-4 {
+    top: 50%;
+    right: 5%;
+    animation-delay: 6s;
+}
+
+@keyframes balloonFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-40px) rotate(5deg);
+    }
+}
+
+/* Main container */
+.container {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+    width: 100%;
+}
+
+.main-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 40px;
+    padding: 50px 30px;
+    box-shadow: 0 30px 80px rgba(255, 152, 0, 0.5);
+    border: 8px solid #FF9800;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.main-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 235, 59, 0.3) 0%, transparent 70%);
+    animation: shimmer 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes shimmer {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(180deg);
+    }
+}
+
+/* Bunny with cake */
+.bunny-with-cake {
+    position: relative;
+    margin: 0 auto 40px;
+    animation: bounceIn 1s ease-out;
+}
+
+@keyframes bounceIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.bunny-holder {
+    position: relative;
+    width: 250px;
+    margin: 0 auto;
+    animation: gentleBounce 3s ease-in-out infinite;
+}
+
+@keyframes gentleBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* Bunny ears */
+.bunny-ears {
+    position: relative;
+    width: 100%;
+    height: 100px;
+    margin-bottom: -20px;
+}
+
+.bunny-ear {
+    position: absolute;
+    width: 40px;
+    height: 100px;
+    background: linear-gradient(180deg, #FFF8E1 0%, #FFE082 100%);
+    border: 5px solid #FF9800;
+    border-radius: 50% 50% 0 0;
+    top: 0;
+}
+
+.bunny-ear::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 60px;
+    background: #FFB74D;
+    border-radius: 50% 50% 0 0;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.left-ear {
+    left: 40px;
+    animation: earWiggleLeft 2s ease-in-out infinite;
+}
+
+.right-ear {
+    right: 40px;
+    animation: earWiggleRight 2s ease-in-out infinite;
+}
+
+@keyframes earWiggleLeft {
+    0%, 100% {
+        transform: rotate(-5deg);
+    }
+    50% {
+        transform: rotate(-15deg);
+    }
+}
+
+@keyframes earWiggleRight {
+    0%, 100% {
+        transform: rotate(5deg);
+    }
+    50% {
+        transform: rotate(15deg);
+    }
+}
+
+/* Bunny head */
+.bunny-head {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    background: white;
+    border: 6px solid #FF9800;
+    border-radius: 50%;
+    margin: 0 auto;
+    z-index: 10;
+}
+
+.bunny-eyes {
+    display: flex;
+    justify-content: space-around;
+    padding: 40px 25px 0;
+}
+
+.bunny-eye {
+    width: 30px;
+    height: 35px;
+    background: #333;
+    border-radius: 50%;
+    position: relative;
+    animation: blink 4s infinite;
+}
+
+@keyframes blink {
+    0%, 90%, 100% {
+        transform: scaleY(1);
+    }
+    93%, 97% {
+        transform: scaleY(0.1);
+    }
+}
+
+.eye-shine {
+    width: 12px;
+    height: 12px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 5px;
+    left: 8px;
+}
+
+.bunny-nose {
+    width: 25px;
+    height: 20px;
+    background: #FF6B9D;
+    border-radius: 50%;
+    position: absolute;
+    left: 50%;
+    top: 65%;
+    transform: translateX(-50%);
+    animation: noseTwitch 2s ease-in-out infinite;
+}
+
+@keyframes noseTwitch {
+    0%, 100% {
+        transform: translateX(-50%) scale(1);
+    }
+    50% {
+        transform: translateX(-50%) scale(1.1);
+    }
+}
+
+.bunny-smile {
+    width: 50px;
+    height: 25px;
+    border: 5px solid #333;
+    border-top: none;
+    border-radius: 0 0 50px 50px;
+    position: absolute;
+    left: 50%;
+    top: 75%;
+    transform: translateX(-50%);
+}
+
+.bunny-cheeks {
+    position: absolute;
+    width: 100%;
+    top: 60%;
+}
+
+.cheek {
+    width: 20px;
+    height: 20px;
+    background: #FFB3D9;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.left-cheek {
+    left: 10px;
+}
+
+.right-cheek {
+    right: 10px;
+}
+
+/* Bunny body */
+.bunny-body {
+    position: relative;
+    width: 180px;
+    height: 200px;
+    background: white;
+    border: 6px solid #FF9800;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    margin: -10px auto 0;
+}
+
+.bunny-arms {
+    position: absolute;
+    width: 100%;
+    top: 30px;
+}
+
+.bunny-arm {
+    position: absolute;
+    width: 30px;
+    height: 80px;
+    background: white;
+    border: 5px solid #FF9800;
+    border-radius: 50px;
+}
+
+.left-arm {
+    left: -25px;
+    transform: rotate(-20deg);
+}
+
+.right-arm {
+    right: -25px;
+    transform: rotate(20deg);
+}
+
+/* Birthday cake */
+.birthday-cake {
+    position: relative;
+    width: 100px;
+    margin: 50px auto 0;
+    z-index: 20;
+    animation: cakeFloat 3s ease-in-out infinite;
+}
+
+@keyframes cakeFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+    50% {
+        transform: translateY(-5px) rotate(2deg);
+    }
+}
+
+.cake-top {
+    position: relative;
+    width: 80px;
+    height: 30px;
+    background: #FF6B9D;
+    border: 4px solid #D81B60;
+    border-radius: 10px 10px 0 0;
+    margin: 0 auto;
+}
+
+.candle {
+    position: absolute;
+    width: 8px;
+    height: 30px;
+    background: #FFF9C4;
+    border: 2px solid #FFD700;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px 2px 0 0;
+}
+
+.flame {
+    position: absolute;
+    width: 16px;
+    height: 20px;
+    background: radial-gradient(circle, #FFD700 0%, #FF6B00 70%, #FF4500 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: flicker 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+    0% {
+        transform: translateX(-50%) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-50%) scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+.cake-middle {
+    width: 90px;
+    height: 35px;
+    background: #4FC3F7;
+    border: 4px solid #0288D1;
+    margin: 0 auto;
+}
+
+.cake-bottom {
+    width: 100px;
+    height: 40px;
+    background: #FF6B9D;
+    border: 4px solid #D81B60;
+    border-radius: 0 0 10px 10px;
+    margin: 0 auto;
+}
+
+.cake-decoration {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+}
+
+/* Bunny feet */
+.bunny-feet {
+    position: absolute;
+    bottom: -30px;
+    width: 100%;
+}
+
+.bunny-foot {
+    position: absolute;
+    width: 50px;
+    height: 30px;
+    background: white;
+    border: 5px solid #FF9800;
+    border-radius: 50%;
+}
+
+.left-foot {
+    left: 20px;
+}
+
+.right-foot {
+    right: 20px;
+}
+
+/* Birthday title */
+.big-title {
+    margin: 30px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.title-word {
+    display: block;
+    font-size: 4rem;
+    font-weight: bold;
+    text-shadow: 5px 5px 0 #FF6B00, 7px 7px 0 #FF9800;
+    color: #FFD700;
+    animation: titlePop 0.6s ease-out;
+    animation-fill-mode: backwards;
+}
+
+.word-1 {
+    animation-delay: 0.2s;
+}
+
+.word-2 {
+    animation-delay: 0.4s;
+}
+
+.word-3 {
+    animation-delay: 0.6s;
+}
+
+@keyframes titlePop {
+    0% {
+        transform: scale(0) rotate(-10deg);
+        opacity: 0;
+    }
+    70% {
+        transform: scale(1.1) rotate(3deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: #F57C00;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+/* Mega surprise button */
+.mega-surprise-btn {
+    position: relative;
+    background: linear-gradient(135deg, #FF6B00, #FF9800, #FFC107);
+    color: white;
+    border: none;
+    padding: 20px 50px;
+    font-size: 1.5rem;
+    font-family: inherit;
+    font-weight: bold;
+    border-radius: 60px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255, 152, 0, 0.6);
+    margin: 30px 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    animation: buttonPulse 2s ease-in-out infinite;
+}
+
+@keyframes buttonPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 10px 30px rgba(255, 152, 0, 0.6);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 15px 40px rgba(255, 152, 0, 0.8);
+    }
+}
+
+.mega-surprise-btn:hover {
+    transform: scale(1.1) !important;
+    box-shadow: 0 15px 50px rgba(255, 152, 0, 0.9) !important;
+}
+
+.mega-surprise-btn:active {
+    transform: scale(0.95) !important;
+}
+
+.btn-sparkle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, transparent 70%);
+    animation: sparkleMove 2s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes sparkleMove {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* Surprise section */
+.surprise-section {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #FF6B00 0%, #FF9800 50%, #FFC107 100%);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.surprise-section.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Fireworks */
+.fireworks-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.firework {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+    animation: explode 2s ease-out infinite;
+}
+
+.firework:nth-child(1) {
+    top: 20%;
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.firework:nth-child(2) {
+    top: 30%;
+    right: 25%;
+    animation-delay: 0.7s;
+}
+
+.firework:nth-child(3) {
+    bottom: 30%;
+    left: 30%;
+    animation-delay: 1.4s;
+}
+
+@keyframes explode {
+    0% {
+        box-shadow: 
+            0 0 0 0 #FFD700,
+            0 0 0 0 #FF6B9D,
+            0 0 0 0 #4FC3F7,
+            0 0 0 0 #66BB6A;
+        opacity: 1;
+    }
+    100% {
+        box-shadow: 
+            100px 0 20px 10px #FFD700,
+            -100px 0 20px 10px #FF6B9D,
+            0 100px 20px 10px #4FC3F7,
+            0 -100px 20px 10px #66BB6A;
+        opacity: 0;
+    }
+}
+
+.surprise-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 40px;
+    border: 8px solid white;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 700px;
+    animation: surprisePopIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes surprisePopIn {
+    0% {
+        transform: scale(0) rotate(-180deg);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+.surprise-title {
+    font-size: 4rem;
+    color: #FF6B00;
+    text-shadow: 4px 4px 0 #FFD700;
+    margin-bottom: 30px;
+    animation: rainbow 3s linear infinite;
+}
+
+@keyframes rainbow {
+    0% { color: #FF6B00; }
+    33% { color: #FF6B9D; }
+    66% { color: #4FC3F7; }
+    100% { color: #FF6B00; }
+}
+
+.surprise-message {
+    margin: 30px 0;
+}
+
+.surprise-text {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #F57C00;
+    margin: 15px 0;
+    animation: textBounce 1s ease-in-out infinite;
+}
+
+.surprise-text:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.surprise-text:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.surprise-text:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes textBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Party bunnies */
+.party-bunnies {
+    margin: 40px 0;
+    font-size: 3rem;
+}
+
+.party-bunny {
+    display: inline-block;
+    margin: 0 15px;
+    animation: partyDance 0.8s ease-in-out infinite;
+}
+
+.party-bunny:nth-child(1) { animation-delay: 0s; }
+.party-bunny:nth-child(2) { animation-delay: 0.16s; }
+.party-bunny:nth-child(3) { animation-delay: 0.32s; }
+.party-bunny:nth-child(4) { animation-delay: 0.48s; }
+.party-bunny:nth-child(5) { animation-delay: 0.64s; }
+
+@keyframes partyDance {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+    25% {
+        transform: translateY(-20px) rotate(-15deg) scale(1.2);
+    }
+    75% {
+        transform: translateY(-20px) rotate(15deg) scale(1.2);
+    }
+}
+
+.wish-message {
+    margin: 30px 0;
+}
+
+.wish-message p {
+    font-size: 1.8rem;
+    color: #F57C00;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.gift-boxes {
+    margin-top: 30px;
+    font-size: 3rem;
+}
+
+.gift {
+    display: inline-block;
+    margin: 0 15px;
+    animation: giftShake 1s ease-in-out infinite;
+}
+
+.gift:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.gift:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+@keyframes giftShake {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(-15deg);
+    }
+    75% {
+        transform: rotate(15deg);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .title-word {
+        font-size: 2.5rem;
+        text-shadow: 3px 3px 0 #FF6B00, 5px 5px 0 #FF9800;
+    }
+    
+    .bunny-holder {
+        transform: scale(0.8);
+    }
+    
+    .mega-surprise-btn {
+        font-size: 1.2rem;
+        padding: 15px 30px;
+    }
+    
+    .surprise-title {
+        font-size: 2.5rem;
+    }
+    
+    .surprise-text {
+        font-size: 1.8rem;
+    }
+    
+    .party-bunny {
+        font-size: 2rem;
+        margin: 0 5px;
+    }
+}
+.back-btn {
+    margin-top: 40px;
+    background: linear-gradient(135deg, #4FC3F7, #0288D1);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.3rem;
+    font-family: inherit;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(2, 136, 209, 0.4);
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 30px rgba(2, 136, 209, 0.6);
+}
+
+.back-btn:active {
+    transform: scale(0.95);
+}
