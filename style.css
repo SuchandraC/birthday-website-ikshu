@@ -830,35 +830,6 @@ body {
     }
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .title-word {
-        font-size: 2.5rem;
-        text-shadow: 3px 3px 0 #FF6B00, 5px 5px 0 #FF9800;
-    }
-    
-    .bunny-holder {
-        transform: scale(0.8);
-    }
-    
-    .mega-surprise-btn {
-        font-size: 1.2rem;
-        padding: 15px 30px;
-    }
-    
-    .surprise-title {
-        font-size: 2.5rem;
-    }
-    
-    .surprise-text {
-        font-size: 1.8rem;
-    }
-    
-    .party-bunny {
-        font-size: 2rem;
-        margin: 0 5px;
-    }
-}
 .back-btn {
     margin-top: 40px;
     background: linear-gradient(135deg, #4FC3F7, #0288D1);
@@ -881,4 +852,118 @@ body {
 
 .back-btn:active {
     transform: scale(0.95);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .main-card {
+        padding: 30px 15px;
+        border-width: 5px;
+    }
+    
+    .title-word {
+        font-size: 2.5rem;
+        text-shadow: 3px 3px 0 #FF6B00, 5px 5px 0 #FF9800;
+    }
+    
+    .subtitle {
+        font-size: 1.1rem;
+        padding: 0 10px;
+    }
+    
+    .bunny-holder {
+        transform: scale(0.7);
+        margin-bottom: -20px;
+    }
+    
+    .mega-surprise-btn {
+        font-size: 1.1rem;
+        padding: 15px 25px;
+    }
+    
+    .btn-text {
+        font-size: 1rem;
+    }
+    
+    .surprise-content {
+        padding: 30px 20px;
+        max-width: 90%;
+        margin: 0 10px;
+    }
+    
+    .surprise-title {
+        font-size: 2.5rem;
+    }
+    
+    .surprise-text {
+        font-size: 1.5rem;
+    }
+    
+    .party-bunny {
+        font-size: 2rem;
+        margin: 0 5px;
+    }
+    
+    .wish-message p {
+        font-size: 1.3rem;
+        padding: 0 10px;
+    }
+    
+    .gift-boxes {
+        font-size: 2rem;
+    }
+    
+    .back-btn {
+        font-size: 1.1rem;
+        padding: 12px 30px;
+    }
+    
+    .balloon {
+        font-size: 2.5rem;
+    }
+    
+    .star {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .title-word {
+        font-size: 2rem;
+        text-shadow: 2px 2px 0 #FF6B00, 4px 4px 0 #FF9800;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .bunny-holder {
+        transform: scale(0.6);
+        margin-bottom: -30px;
+    }
+    
+    .mega-surprise-btn {
+        font-size: 1rem;
+        padding: 12px 20px;
+    }
+    
+    .surprise-title {
+        font-size: 2rem;
+    }
+    
+    .surprise-text {
+        font-size: 1.2rem;
+    }
+    
+    .wish-message p {
+        font-size: 1.1rem;
+    }
+    
+    .party-bunny {
+        font-size: 1.5rem;
+    }
 }
